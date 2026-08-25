@@ -4,6 +4,7 @@ import joblib
 import numpy as np
 import os
 from huggingface_hub import hf_hub_download
+from src.rag import ask_rag
 
 @st.cache_resource
 def load_models():
@@ -67,26 +68,21 @@ if st.button("🔍 Predict Risk"):
 st.divider()
 st.subheader("🤖 Loan Policy Chatbot")
 
-username = st.text_input("Username")
-password = st.text_input("Password", type="password")
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
 
-if st.button("Login"):
-    response = requests.post(
-        "http://localhost:8000/auth/token",
-        data={"username":username, "password":password}
-    )
-    if response.status_code == 200:
-        st.session_state["token"] = response.json()["access_token"]
-        st.success("✅ Login successful!")
-    else:
-        st.error("❌ Wrong username or password")
+# Purani history dikhao
+for chat in st.session_state.chat_history:
+    st.chat_message("user").write(chat["question"])
+    st.chat_message("assistant").write(chat["answer"])
 
-if "token" in st.session_state:
-    question = st.text_input("Apna sawaal likho")
-    if st.button("Ask"):
-        response = requests.post(
-            "http://localhost:8000/v1/ask",
-            json={"question":question},
-            headers={"Authorization": f"Bearer {st.session_state['token']}"}
-        )
-        st.write(response.json()["answer"])
+# Naya sawaal
+question = st.chat_input("Apna sawaal likho...")
+if question:
+    answer = ask_rag(question)
+    st.session_state.chat_history.append({
+        "question": question,
+        "answer": answer
+    })
+    st.chat_message("user").write(question)
+    st.chat_message("assistant").write(answer)

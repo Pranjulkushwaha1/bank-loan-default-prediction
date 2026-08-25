@@ -1,11 +1,12 @@
-from langchain_community.document_loaders import TextLoader
-from langchain_text_splitter import RecursiveCharacterTextSplitter
-from langchain_core.prompts import PromptTemplate
-from langchain_community.vectorstores import Chroma
-from sentence_transformers import SentenceTransformer
 import os
-from langchain.embeddings.base import Embeddings
-from typing import List
+from groq import Groq
+from dotenv import load_dotenv
+load_dotenv()
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
 
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
@@ -13,25 +14,27 @@ loader = TextLoader("data/loan_policy.txt")
 documents = loader.load()
 
 text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=500, 
+    chunk_size=500,
     chunk_overlap=50
 )
 chunks = text_splitter.split_documents(documents)
 
-class SentenceTransformerEmbeddings(Embeddings):
-    def embed_documents(self, texts: List[str]) -> List[List[float]]:
-        return embedding_model.encode(texts).tolist()
-    
-    def embed_query(self, text: str) -> List[float]:
-        return embedding_model.encode(text).tolist()
-
-embeddings = SentenceTransformerEmbeddings()
-vectorstore = Chroma.from_documents(chunks, embeddings)
-retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+chunk_texts = [chunk.page_content for chunk in chunks]
+chunk_embeddings = embedding_model.encode(chunk_texts)
+#-------------------------------------------------------------------
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def ask_rag(question: str) -> str:
-    docs = retriever.get_relevant_documents(question)
-    context = "\n".join([doc.page_content for doc in docs])
-    return f"Context:\n{context}\n\nSawal: {question}"
-
-
+    query_embedding = embedding_model.encode([question])
+    similarities = np.dot(chunk_embeddings, query_embedding.T).flatten()
+    top_3 = np.argsort(similarities)[-3:][::-1]
+    context = "\n".join([chunk_texts[i] for i in top_3])
+    
+    response = groq_client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[
+            {"role": "system", "content": "Tu ek bank loan expert hai. Sirf diye gaye context ke basis pe jawab de."},
+            {"role": "user", "content": f"Context:\n{context}\n\nSawaal: {question}"}
+        ]
+    )
+    return response.choices[0].message.content
