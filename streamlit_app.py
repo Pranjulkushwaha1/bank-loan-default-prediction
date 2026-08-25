@@ -68,21 +68,26 @@ if st.button("🔍 Predict Risk"):
 st.divider()
 st.subheader("🤖 Loan Policy Chatbot")
 
+# Chat history initialize karo agar nahi hai
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
-# Purani history dikhao
-for chat in st.session_state.chat_history:
-    st.chat_message("user").write(chat["question"])
-    st.chat_message("assistant").write(chat["answer"])
+# Fixed height container — scroll yahan hogi
+chat_container = st.container(height=400)
+with chat_container:
+    # Purani history dikhao
+    for chat in st.session_state.chat_history:
+        st.chat_message("user").write(chat["question"])
+        st.chat_message("assistant").write(chat["answer"])
 
-# Naya sawaal
+# Input box — container ke bahar, fixed neeche
 question = st.chat_input("Apna sawaal likho...")
 if question:
     answer = ask_rag(question)
+    # History mein save karo
     st.session_state.chat_history.append({
         "question": question,
         "answer": answer
     })
-    st.chat_message("user").write(question)
-    st.chat_message("assistant").write(answer)
+    # Page reload karo taaki container mein naya message dikhe
+    st.rerun()
