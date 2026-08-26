@@ -78,7 +78,7 @@ class LoanApplication(BaseModel):
     NumberOfDependents: int
 
 class Question(BaseModel):
-    Question: str
+    question: str
 #-----------------------------------------------------------------------------------------
 @app.post("/auth/token")
 async def login(form_data: OAuth2PasswordRequestForm = Depends()):
