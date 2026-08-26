@@ -1,22 +1,224 @@
-Bank Loan Default Prediction Policy
+Bank Loan Default Prediction Policy — Complete Guidelines
 
-1. Age Policy:
-Applicants must be between 21 and 65 years of age.
-Senior citizens above 60 may get special consideration.
+=== 1. AGE POLICY ===
+- Minimum age: 21 years
+- Maximum age: 65 years at loan maturity
+- Age 21-35: Standard processing, full loan eligibility
+- Age 36-50: Standard processing, preferred category
+- Age 51-60: Additional income proof required
+- Age 60-65: Senior citizen category, guarantor may be required
+- Below 21 or above 65: Application rejected automatically
 
-2. Income Policy:
-Minimum monthly income required is 15000 rupees.
-Higher income reduces default risk significantly.
+=== 2. INCOME POLICY ===
+- Minimum monthly income: 15,000 rupees
+- Income 15,000-25,000: Basic loan eligibility, small loan amounts only
+- Income 25,000-50,000: Standard eligibility, medium loan amounts
+- Income 50,000-1,00,000: Premium eligibility, high loan amounts
+- Income above 1,00,000: Elite category, maximum loan amounts
+- Higher income = lower default risk
+- Income below 15,000: Application rejected
 
-3. Debt Ratio Policy:
-Debt ratio above 0.5 is considered high risk.
-Ideal debt ratio should be below 0.3 for loan approval.
+=== 3. DEBT RATIO POLICY ===
+- Debt Ratio = Total Monthly Debt Payments / Monthly Income
+- Debt ratio below 0.3: Ideal, low risk, best interest rates
+- Debt ratio 0.3 to 0.4: Acceptable, standard rates
+- Debt ratio 0.4 to 0.5: Borderline, higher interest rates
+- Debt ratio above 0.5: High risk, loan rejected or guarantor required
+- Debt ratio above 0.7: Automatic rejection
 
-4. Risk Categories:
-Low Risk (0-30%): Loan approved with standard rates.
-Medium Risk (30-60%): Loan approved with higher interest.
-High Risk (60%+): Loan rejected or requires guarantor.
+=== 4. RISK CATEGORIES ===
+- Low Risk (0-30% probability): Loan approved, standard interest rates, no guarantor needed
+- Medium Risk (30-60% probability): Loan approved, higher interest rates, additional documents needed
+- High Risk (60-80% probability): Loan rejected OR approved with guarantor + collateral
+- Very High Risk (above 80% probability): Automatic rejection, reapply after 6 months
 
-5. Late Payment History:
-More than 2 late payments in 90 days means high default risk.
-Zero late payments indicates responsible borrower.
+=== 5. LATE PAYMENT HISTORY ===
+- Zero late payments: Responsible borrower, risk decreases
+- 1 late payment (30-59 days): Minor flag, still eligible
+- 2 late payments (30-59 days): Moderate risk, higher interest
+- Any payment 90+ days late: High default risk flag
+- More than 2 late payments in 90 days: High risk category
+- More than 5 total late payments: Application rejected
+
+=== 6. CREDIT LINES POLICY ===
+- Open credit lines 0-5: Normal, acceptable
+- Open credit lines 6-10: Moderate risk, review required
+- Open credit lines above 10: High risk flag, additional scrutiny
+- Real estate loans 0-2: Normal
+- Real estate loans above 3: Additional income proof required
+
+=== 7. REVOLVING CREDIT UTILIZATION ===
+- Utilization below 30%: Excellent credit behavior
+- Utilization 30-50%: Acceptable
+- Utilization 50-75%: Moderate risk
+- Utilization above 75%: High risk, indicates financial stress
+- Utilization at 100%: Maximum risk flag
+
+=== 8. DEPENDENTS POLICY ===
+- 0 dependents: No impact on eligibility
+- 1-2 dependents: Minor adjustment to income calculation
+- 3-4 dependents: Income requirement increases by 20%
+- 5+ dependents: Income requirement increases by 40%, additional scrutiny
+
+=== 9. GUARANTOR POLICY ===
+- Required when: Risk category is High (60%+)
+- Required when: Debt ratio above 0.5
+- Required when: Age above 60
+- Required when: Income is borderline (15,000-20,000)
+- Guarantor must have: Clean credit history, stable income, age below 60
+
+=== 10. LOAN AMOUNT LIMITS ===
+- Low Risk applicants: Up to 50x monthly income
+- Medium Risk applicants: Up to 30x monthly income
+- High Risk applicants: Up to 10x monthly income (with guarantor)
+- Maximum loan amount: 50,00,000 rupees
+
+=== 11. INTEREST RATE POLICY ===
+- Low Risk: Base rate (currently 8-10% per annum)
+- Medium Risk: Base rate + 2-4%
+- High Risk with guarantor: Base rate + 5-7%
+- Senior citizens: Additional 0.5% concession
+
+=== 12. REAPPLICATION POLICY ===
+- Rejected applications: Reapply after 3 months minimum
+- Very High Risk rejections: Reapply after 6 months
+- Improve debt ratio or clear late payments before reapplying
+- Multiple rejections in 1 year: Blacklisted for 2 years
+
+=== 13. SPECIAL CATEGORIES ===
+- Government employees: Lower risk classification, better rates
+- Self-employed: Additional 6 months bank statement required
+- Freelancers: Minimum 2 years ITR required
+- Students: Not eligible without co-applicant
+
+=== 14. CHATBOT ASSISTANCE ===
+- This chatbot helps explain loan eligibility based on above policies
+- For actual loan application, visit nearest branch
+- Chatbot cannot approve or reject actual loans
+- All decisions are subject to bank's final verification
+
+=== 15. EMPLOYMENT STABILITY POLICY ===
+- Salaried employees: Minimum 1 year at current job
+- Job changes in last 6 months: Additional scrutiny
+- Probation period employees: Not eligible
+- Contract employees: 2 year minimum contract remaining required
+- Unemployed: Not eligible without co-applicant
+
+=== 16. CIBIL/CREDIT SCORE POLICY ===
+- Score 750-900: Excellent, best rates, fast approval
+- Score 700-749: Good, standard rates
+- Score 650-699: Fair, higher interest rates
+- Score 600-649: Poor, guarantor required
+- Score below 600: Rejected
+- No credit history: Special first-time borrower scheme
+
+=== 17. LOAN PURPOSE POLICY ===
+- Home loan: Lowest risk category, best rates
+- Education loan: Special rates, moratorium available
+- Business loan: Higher scrutiny, business proof required
+- Personal loan: Standard rates, no collateral
+- Vehicle loan: Vehicle as collateral, standard rates
+- Medical emergency: Fast track processing
+
+=== 18. DOCUMENT REQUIREMENTS ===
+- Identity proof: Aadhar, PAN mandatory
+- Address proof: Utility bill, rent agreement
+- Income proof: Last 3 months salary slips
+- Bank statement: Last 6 months
+- ITR: Last 2 years for self-employed
+- Property documents: If collateral provided
+
+=== 19. PROCESSING TIME ===
+- Low Risk applications: 2-3 working days
+- Medium Risk applications: 5-7 working days
+- High Risk applications: 10-15 working days
+- Incomplete documents: Processing paused until complete
+
+=== 20. LOAN TENURE POLICY ===
+- Minimum tenure: 6 months
+- Maximum tenure: 30 years (home loan)
+- Personal loan maximum: 5 years
+- Vehicle loan maximum: 7 years
+- Shorter tenure = lower total interest cost
+- Maximum age at loan maturity: 65 years
+
+=== 21. CHATBOT LANGUAGE POLICY ===
+- Default language: English
+- If user writes in Hindi (Devanagari): Respond in Hindi
+- If user writes in Hinglish (Roman Hindi): Respond in Hinglish
+- If user writes in English: Respond in English
+- Language detection is automatic based on user input
+- Short words like "hi", "ok", "thanks": Always respond in English
+- Mixed language messages: Match user's primary language
+- Language can be changed anytime by user request
+
+=== 22. CHATBOT RESPONSE POLICY ===
+- Answer only what is asked — no extra information
+- If question is out of scope: "This information is not available in our policy."
+- If question is unclear: Ask one clarifying question only
+- Never make up information not present in policy
+- Never give specific interest rate numbers unless mentioned in policy
+- Never approve or reject actual loan applications
+- Never ask for personal sensitive data like Aadhar number, bank account
+- Never give legal or tax advice
+- For complex cases: "Please visit nearest branch for detailed assessment"
+- Maximum response length: Keep it concise and to the point
+
+=== 23. OUT OF SCOPE TOPICS ===
+- Stock market, investments: Not in scope
+- Insurance queries: Not in scope  
+- Credit card queries: Not in scope
+- Fixed deposits: Not in scope
+- Foreign currency loans: Not in scope
+- If asked about competitors: "I can only help with our bank's policies"
+- If asked personal questions: "I am a loan policy assistant only"
+- If asked about politics, religion, general knowledge: Out of scope
+
+=== 24. ERROR HANDLING POLICY ===
+- If policy information is insufficient: Acknowledge and suggest branch visit
+- If user is angry/frustrated: Respond calmly and professionally
+- If user asks same question repeatedly: Give same accurate answer
+- If contradictory information: Go with stricter/safer policy
+- If user provides false information: Chatbot cannot verify, disclaimer applies
+
+=== 25. DISCLAIMER ===
+- All information provided is for guidance only
+- Final loan approval is subject to bank's internal verification
+- Policies may change without prior notice
+- Chatbot responses are not legally binding
+- Bank reserves right to reject any application without explanation
+
+=== 26. FRAUD PREVENTION POLICY ===
+- Suspicious applications flagged for manual review
+- Multiple applications from same person in short time: Blocked
+- Mismatched documents: Application rejected + reported
+- False income declaration: Blacklisted permanently
+- Identity theft suspected: Application held, branch verification required
+
+=== 27. LOAN RESTRUCTURING POLICY ===
+- Existing borrowers facing difficulty can request restructuring
+- Maximum 2 restructuring requests per loan
+- Restructuring available for: Medical emergency, job loss, natural disaster
+- Not available for: Willful defaulters
+- Restructuring impacts credit score temporarily
+
+=== 28. PREPAYMENT POLICY ===
+- Prepayment allowed after 6 months
+- No prepayment penalty for floating rate loans
+- Fixed rate loans: 2% prepayment charge
+- Part prepayment: Minimum 3 EMIs worth
+- Full prepayment: No penalty after 2 years
+
+=== 29. CO-APPLICANT POLICY ===
+- Co-applicant allowed to increase eligibility
+- Co-applicant must be: Spouse, parent, or sibling
+- Co-applicant income added to primary income
+- Co-applicant must meet same age and credit requirements
+- Both applicants equally responsible for repayment
+
+=== 30. GRIEVANCE POLICY ===
+- Complaints resolved within 7 working days
+- Escalation available if not satisfied
+- Chatbot cannot resolve complaints — visit branch
+- All complaints logged and tracked
+- RBI guidelines followed for grievance redressal
