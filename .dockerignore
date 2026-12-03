@@ -1,5 +1,6 @@
 venv/
-data/
+data/*
+!data/loan_policy.txt
 notebooks/
 mlruns/
 mlartifacts/

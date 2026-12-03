@@ -23,7 +23,15 @@ chunks = text_splitter.split_documents(documents)
 chunk_texts = [chunk.page_content for chunk in chunks]
 chunk_embeddings = embedding_model.encode(chunk_texts)
 #-------------------------------------------------------------------
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# Client pehli zaroorat par banta hai, import par nahi: GROQ_API_KEY ke bina bhi
+# app (aur CI ke tests) start ho sake; sirf chatbot call par key chahiye.
+groq_client = None
+
+def _get_groq_client() -> Groq:
+    global groq_client
+    if groq_client is None:
+        groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+    return groq_client
 
 def ask_rag(question: str) -> str:
     query_embedding = embedding_model.encode([question])
@@ -31,7 +39,7 @@ def ask_rag(question: str) -> str:
     top_3 = np.argsort(similarities)[-3:][::-1]
     context = "\n".join([chunk_texts[i] for i in top_3])
     
-    response = groq_client.chat.completions.create(
+    response = _get_groq_client().chat.completions.create(
         model="openai/gpt-oss-120b",
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},

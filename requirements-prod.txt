@@ -12,6 +12,7 @@ python-jose[cryptography]
 passlib[bcrypt]
 python-multipart
 bcrypt==3.2.2
-langchain
-chromadb
-sentence-transformers
+groq==1.6.0
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+sentence-transformers==6.0.0
